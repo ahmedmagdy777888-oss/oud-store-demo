@@ -30,40 +30,40 @@ const CATEGORIES = [
 ];
 
 const DEFAULT_PRODUCTS = [
-    { id: 'cambodi', name: 'دهن عود كمبودي معتّق', category: 'oils', price: 1450, oldPrice: 1650, unit: 'تولة 12 مل', photo: 'p-cambodi', badge: 'الأكثر مبيعاً', stock: 14, sold: 186,
+    { id: 'cambodi', audience: 'men', name: 'دهن عود كمبودي معتّق', category: 'oils', price: 1450, oldPrice: 1650, unit: 'تولة 12 مل', photo: 'p-cambodi', badge: 'الأكثر مبيعاً', stock: 14, sold: 186,
       desc: 'دهن عود كمبودي نقي معتّق لأكثر من عشر سنوات، مقطر من أخشاب مختارة من غابات كمبوديا. قطرة واحدة تكفي ليوم كامل.',
       notes: 'افتتاحية دخانية عميقة، قلب خشبي رطب، قاعدة عنبرية دافئة تدوم أكثر من 12 ساعة.' },
-    { id: 'hindi', name: 'دهن عود هندي براشين', category: 'oils', price: 980, unit: 'تولة 12 مل', photo: 'p-hindi', stock: 9, sold: 122,
+    { id: 'hindi', audience: 'men', name: 'دهن عود هندي براشين', category: 'oils', price: 980, unit: 'تولة 12 مل', photo: 'p-hindi', stock: 9, sold: 122,
       desc: 'دهن عود هندي كلاسيكي من آسام، بتقطير تقليدي بطيء يحافظ على قوة النفاذ والثبات العالي.',
       notes: 'نفاذ قوي بطابع حيواني فاخر، يتحول مع الوقت إلى حلاوة خشبية عميقة.' },
-    { id: 'mukhallat', name: 'خلطة دار العود الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310,
+    { id: 'mukhallat', audience: 'unisex', name: 'خلطة دار العود الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310,
       desc: 'خلطة الدار الخاصة: دهن عود مخلوط بالعنبر والمسك ولمسة زعفران. الخيار اليومي الأنسب لعشاق العود.',
       notes: 'توازن بين الدخان والحلاوة، ثبات 8 ساعات، مناسب للاستخدام اليومي.' },
-    { id: 'bakhoor', name: 'بخور ملكي معتّق', category: 'bakhoor', price: 240, unit: '50 جم', photo: 'p-bakhoor', badge: 'جديد', stock: 60, sold: 95,
+    { id: 'bakhoor', audience: 'unisex', name: 'بخور ملكي معتّق', category: 'bakhoor', price: 240, unit: '50 جم', photo: 'p-bakhoor', badge: 'جديد', stock: 60, sold: 95,
       desc: 'رقائق بخور منقوعة في زيوت عطرية مركزة لأربعة أسابيع. دخان كثيف ورائحة تملأ المجلس وتلتصق بالثياب.',
       notes: 'عود، عنبر، ورد، ولمسة مسك. مثالي للمجالس والمناسبات.' },
-    { id: 'moroki', name: 'عود مروكي سوبر', category: 'bakhoor', price: 540, oldPrice: 620, unit: '100 جم', photo: 'p-moroki', badge: 'درجة أولى', stock: 22, sold: 74,
+    { id: 'moroki', audience: 'men', name: 'عود مروكي سوبر', category: 'bakhoor', price: 540, oldPrice: 620, unit: '100 جم', photo: 'p-moroki', badge: 'درجة أولى', stock: 22, sold: 74,
       desc: 'قطع عود مروكي من مرتفعات آسيا، درجة سوبر، دهنية الملمس وسريعة الاشتعال برائحة حلوة ثابتة.',
       notes: 'حلاوة خشبية واضحة مع نفحات دخانية ناعمة، مناسب للتبخير اليومي.' },
-    { id: 'kalimantan', name: 'عود كلمنتان فاخر', category: 'bakhoor', price: 410, unit: '100 جم', photo: 'p-kalimantan', stock: 18, sold: 58,
+    { id: 'kalimantan', audience: 'unisex', name: 'عود كلمنتان فاخر', category: 'bakhoor', price: 410, unit: '100 جم', photo: 'p-kalimantan', stock: 18, sold: 58,
       desc: 'أخشاب عود كلمنتان مختارة يدوياً، متوسطة الحجم، تعطي دخاناً أبيض كثيفاً ورائحة ترابية راقية.',
       notes: 'طابع ترابي خشبي هادئ، خيار محبي الرائحة الكلاسيكية غير الحادة.' },
-    { id: 'mabkhara', name: 'مبخرة نحاسية مطلية بالذهب', category: 'burners', price: 185, unit: 'قطعة', photo: 'p-mabkhara', stock: 35, sold: 143,
+    { id: 'mabkhara', audience: 'unisex', name: 'مبخرة نحاسية مطلية بالذهب', category: 'burners', price: 185, unit: 'قطعة', photo: 'p-mabkhara', stock: 35, sold: 143,
       desc: 'مبخرة نحاسية بنقوش هندسية مطلية بالذهب، قاعدة عازلة للحرارة ومقبض مريح. تصلح للاستخدام اليومي وللضيافة.',
       notes: 'ارتفاع 22 سم، تتحمل الفحم الطبيعي والكهربائي.' },
-    { id: 'amber', name: 'عطر عود وعنبر', category: 'sprays', price: 390, unit: '100 مل رذاذ', photo: 'p-amber', stock: 48, sold: 264,
+    { id: 'amber', audience: 'unisex', name: 'عطر عود وعنبر', category: 'sprays', price: 390, unit: '100 مل رذاذ', photo: 'p-amber', stock: 48, sold: 264,
       desc: 'عطر رذاذ يجمع العود الكمبودي بالعنبر الرمادي. فخامة هادئة تناسب العمل والمساء.',
       notes: 'افتتاحية عنبرية، قلب عودي واضح، قاعدة مسكية دافئة. ثبات 10 ساعات.' },
-    { id: 'rose', name: 'عطر ورد الطائف والعود', category: 'sprays', price: 460, unit: '75 مل رذاذ', photo: 'p-rose', badge: 'إصدار محدود', stock: 12, sold: 88,
+    { id: 'rose', audience: 'women', name: 'عطر ورد الطائف والعود', category: 'sprays', price: 460, unit: '75 مل رذاذ', photo: 'p-rose', badge: 'إصدار محدود', stock: 12, sold: 88,
       desc: 'ورد طائفي قطف يدوياً يذوب في دهن عود هندي. تركيبة سعودية بامتياز، بإصدار محدود مرقّم.',
       notes: 'ورد غني في الافتتاحية، عود مخملي في القلب، وخشب الصندل في القاعدة.' },
-    { id: 'giftset', name: 'طقم الهدايا الملكي', category: 'gifts', price: 890, oldPrice: 1040, unit: 'طقم 3 قطع', photo: 'p-giftset', badge: 'هدية مثالية', stock: 16, sold: 52,
+    { id: 'giftset', audience: 'unisex', name: 'طقم الهدايا الملكي', category: 'gifts', price: 890, oldPrice: 1040, unit: 'طقم 3 قطع', photo: 'p-giftset', badge: 'هدية مثالية', stock: 16, sold: 52,
       desc: 'علبة مخملية تضم دهن عود 6 مل، بخوراً ملكياً 25 جم، ومبخرة نحاسية صغيرة. تغليف هدايا وبطاقة إهداء مجاناً.',
       notes: 'الطقم الأكثر اختياراً لمناسبات العيد والترقيات والزيارات الرسمية.' },
-    { id: 'discovery', name: 'طقم اكتشاف الروائح', category: 'gifts', price: 120, unit: '6 × 2 مل', photo: 'p-discovery', stock: 80, sold: 402,
+    { id: 'discovery', audience: 'unisex', name: 'طقم اكتشاف الروائح', category: 'gifts', price: 120, unit: '6 × 2 مل', photo: 'p-discovery', stock: 80, sold: 402,
       desc: 'ست عينات من أفضل خلطات الدار والعطور الزيتية في علبة أنيقة. جرّب قبل أن تقتني الحجم الكامل.',
       notes: 'تُخصم قيمته من أول طلب كامل فوق 300 ر.س.' },
-    { id: 'musk', name: 'مسك أبيض فاخر', category: 'oils', price: 95, unit: '12 مل', photo: 'p-musk', stock: 100, sold: 511,
+    { id: 'musk', audience: 'women', name: 'مسك أبيض فاخر', category: 'oils', price: 95, unit: '12 مل', photo: 'p-musk', stock: 100, sold: 511,
       desc: 'مسك أبيض نقي برائحة نظيفة ناعمة، يستخدم وحده أو كقاعدة تثبيت تحت أي عطر زيتي.',
       notes: 'رائحة قطنية نظيفة تدوم طوال اليوم، مناسب بعد الاستحمام.' },
 ];
@@ -111,6 +111,12 @@ const setSettings = v => { settings = v; persist('oud-settings.v1', v); };
 /* session-only UI state */
 let selectedId = null;
 let shopCat = 'all';
+let shopAud = 'all';
+let wishlist = load('oud-wishlist.v1', []);
+const toggleWish = id => {
+    wishlist = wishlist.includes(id) ? wishlist.filter(w => w !== id) : [...wishlist, id];
+    persist('oud-wishlist.v1', wishlist);
+};
 let adminOk = false;
 const ui = {
     shopSort: 'popular', shopQuery: '',
@@ -127,6 +133,40 @@ function addToCart(id, qty) {
     const existing = cart.find(i => i.id === id);
     if (existing) setCart(cart.map(i => i.id === id ? { ...i, qty: Math.min(i.qty + qty, 20) } : i));
     else setCart([...cart, { id, qty }]);
+    const prod = products.find(pr => pr.id === id);
+    showToast('أُضيف إلى السلة' + (prod ? ': ' + prod.name : ''));
+}
+
+let toastTimer = null;
+function showToast(msg) {
+    let t = document.querySelector('.oud-toast');
+    if (!t) { t = h('div', { class: 'oud-toast', role: 'status' }); document.body.append(t); }
+    t.replaceChildren(h('span', { class: 'oud-toast-check', 'aria-hidden': 'true' }, '✓'), msg);
+    requestAnimationFrame(() => t.classList.add('oud-toast-in'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('oud-toast-in'), 2400);
+}
+
+let revealIO = null;
+function setupReveals() {
+    if (!('IntersectionObserver' in window)) return;
+    if (revealIO) revealIO.disconnect();
+    revealIO = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('oud-in'); revealIO.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.oud-section').forEach(sec => {
+        const grid = sec.querySelector(':scope > .oud-grid');
+        if (grid) {
+            Array.from(grid.children).forEach((c, i) => {
+                c.classList.add('oud-reveal');
+                c.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+                revealIO.observe(c);
+            });
+        } else {
+            sec.classList.add('oud-reveal');
+            revealIO.observe(sec);
+        }
+    });
 }
 const cartCount = () => cart.reduce((n, i) => n + i.qty, 0);
 const cartTotal = () => cart.reduce((sum, i) => { const p = products.find(pr => pr.id === i.id); return sum + (p ? p.price * i.qty : 0); }, 0);
@@ -177,6 +217,19 @@ function todayAr() {
     catch (e) { return 'اليوم'; }
 }
 
+/* ===== promo ticker ===== */
+const TICKS = [
+    'طقم اكتشاف الروائح: تُخصم قيمته من طلبك الأول',
+    'تغليف هدايا وبطاقة إهداء مجانية مع كل طقم',
+    'إرجاع مجاني خلال 14 يوماً للمنتجات غير المفتوحة',
+];
+let tickIdx = 0;
+setInterval(() => {
+    tickIdx = (tickIdx + 1) % TICKS.length;
+    const el = document.querySelector('.oud-ticker-msg');
+    if (el) { el.textContent = TICKS[tickIdx]; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+}, 4500);
+
 /* ===== chrome: banner, nav, footer, cards ===== */
 function demoBanner() {
     return h('div', { class: 'oud-demo-banner', role: 'note' },
@@ -190,6 +243,7 @@ function navLink(path, label, end) {
 function storeNav() {
     return h('div', null,
         h('div', { class: 'oud-announce' }, settings.announcement),
+        h('div', { class: 'oud-ticker', 'aria-live': 'polite' }, h('span', { class: 'oud-ticker-msg' }, TICKS[tickIdx])),
         h('header', { class: 'oud-topbar' },
             link('/', 'oud-brand', null,
                 h('span', { class: 'oud-brand-mark', 'aria-hidden': 'true' }, '✦'),
@@ -223,6 +277,12 @@ function productCard(p) {
     const added = !!ui.added[p.id];
     const open = () => { selectedId = p.id; go('/product'); };
     return h('div', { class: 'oud-card' },
+        h('button', {
+            type: 'button', class: 'oud-wish' + (wishlist.includes(p.id) ? ' oud-wish-on' : ''),
+            'aria-label': wishlist.includes(p.id) ? 'إزالة من المفضلة' : 'أضف إلى المفضلة',
+            'aria-pressed': wishlist.includes(p.id) ? 'true' : 'false',
+            onclick: () => { toggleWish(p.id); render(); },
+        }, wishlist.includes(p.id) ? '♥' : '♡'),
         link('/product', 'oud-card-imglink', open,
             h('span', { class: 'oud-card-imgwrap' },
                 h('img', { src: PHOTOS[p.photo], alt: p.name, class: 'oud-card-img', loading: 'lazy' }),
@@ -243,23 +303,49 @@ function productCard(p) {
                 'aria-label': p.name,
             }, soldOut ? 'غير متوفر' : added ? 'أُضيف إلى السلة ✓' : 'أضف إلى السلة')));
 }
+const TRUST_ICONS = {
+    truck: '<svg viewBox="0 0 64 64"><path d="M8 18h30v26H8z"/><path d="M38 28h10l8 9v7H38z"/><circle class="wheel" cx="19" cy="48" r="5"/><circle class="wheel" cx="47" cy="48" r="5"/><path class="speed" d="M2 26h5M4 34h4"/></svg>',
+    card: '<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="6"/><path d="M6 25h52"/><path d="M14 40h10"/><path class="shine" d="M40 14l8 36" stroke="#fff" stroke-opacity=".7"/></svg>',
+    gift: '<svg viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="28" rx="3"/><path class="lid" d="M12 20h40v8H12z"/><path d="M32 20v36"/><path class="bow" d="M32 20c-6-10-16-8-14-2 1 4 8 4 14 2zm0 0c6-10 16-8 14-2-1 4-8 4-14 2z"/></svg>',
+    shield: '<svg viewBox="0 0 64 64"><path d="M32 6l20 8v14c0 14-9 24-20 30-11-6-20-16-20-30V14z"/><path class="check" d="M22 32l7 7 13-14"/></svg>',
+};
+function svgIcon(key) {
+    const s = h('span', { class: 'oud-icon oud-icon--' + key, 'aria-hidden': 'true' });
+    s.innerHTML = TRUST_ICONS[key];
+    return s;
+}
 function trustStrip() {
     const items = [
-        { icon: '🚚', title: 'شحن سريع', line: ['توصيل خلال 2 إلى 4 أيام لكل مدن السعودية'] },
-        { icon: '🔒', title: 'دفع آمن', line: ['مدى و', h('bdi', null, 'Apple Pay'), ' والبطاقات عبر بوابة مرخصة'] },
-        { icon: '↩️', title: 'إرجاع مجاني', line: ['خلال 14 يوماً للمنتجات غير المفتوحة'] },
-        { icon: '🏆', title: 'جودة موثقة', line: ['شهادة منشأ ودرجة مع كل عود فاخر'] },
+        { icon: 'truck', title: 'شحن سريع', line: ['توصيل خلال 2 إلى 4 أيام لكل مدن السعودية'] },
+        { icon: 'card', title: 'دفع آمن', line: ['مدى و', h('bdi', null, 'Apple Pay'), ' والبطاقات عبر بوابة مرخصة'] },
+        { icon: 'gift', title: 'إرجاع مجاني', line: ['خلال 14 يوماً للمنتجات غير المفتوحة'] },
+        { icon: 'shield', title: 'جودة موثقة', line: ['شهادة منشأ ودرجة مع كل عود فاخر'] },
     ];
-    return h('div', { class: 'oud-trust' }, items.map(i =>
+    return h('div', { class: 'oud-trust' }, items.map((i, idx) =>
         h('div', { class: 'oud-trust-item' },
-            h('span', { class: 'oud-trust-icon', 'aria-hidden': 'true' }, i.icon),
+            h('span', { class: 'oud-trust-icon', 'aria-hidden': 'true', style: 'animation-delay:' + (idx * 0.45) + 's' }, svgIcon(i.icon)),
             h('p', { class: 'oud-trust-title' }, i.title),
             h('p', { class: 'oud-trust-line' }, i.line))));
 }
 
+function rail(label, items) {
+    const track = h('div', { class: 'oud-rail' }, items.map(it => h('div', { class: 'oud-rail-item' }, it)));
+    const step = dir => { const w = Math.max(track.clientWidth * 0.8, 260); track.scrollBy({ left: dir * w, behavior: 'smooth' }); };
+    return h('div', { class: 'oud-rail-wrap' }, track,
+        h('div', { class: 'oud-rail-nav' },
+            h('button', { type: 'button', class: 'oud-rail-btn', 'aria-label': label + ': السابق', onclick: () => step(1) }, '›'),
+            h('button', { type: 'button', class: 'oud-rail-btn', 'aria-label': label + ': التالي', onclick: () => step(-1) }, '‹')));
+}
+
 /* ===== storefront pages ===== */
 function homePage() {
-    const featured = products.filter(p => !p.hidden).slice().sort((a, b) => b.sold - a.sold).slice(0, 4);
+    const featured = products.filter(p => !p.hidden).slice().sort((a, b) => b.sold - a.sold).slice(0, 8);
+    const fresh = products.filter(p => !p.hidden && p.badge && p.badge !== 'الأكثر مبيعاً');
+    const AUD_TILES = [
+        { key: 'men', label: 'له', blurb: 'عود ودهن بطابع رجالي عميق', photo: 'p-hindi' },
+        { key: 'women', label: 'لها', blurb: 'عطور ناعمة وأطقم مميزة', photo: 'p-rose' },
+        { key: 'unisex', label: 'للجميع', blurb: 'بخور ومباخر وعطور مشتركة', photo: 'p-giftset' },
+    ];
     const gift = products.find(p => p.id === 'giftset');
     return h('div', null,
         h('section', { class: 'oud-hero' },
@@ -269,9 +355,16 @@ function homePage() {
                 h('h1', { class: 'oud-hero-title' }, 'عودٌ يليق بمجلسك'),
                 h('p', { class: 'oud-hero-sub' }, 'دهن عود معتّق، بخور ملكي، وعطور تجمع التراث بالفخامة، وتوصيل لكل مدن السعودية.'),
                 h('div', { class: 'oud-hero-cta' },
-                    link('/shop', 'oud-btn oud-btn-gold', null, 'تسوّق الآن'),
+                    link('/shop', 'oud-btn oud-btn-gold', null, 'تسوّق الآن', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←')),
                     link('/shop', 'oud-btn oud-btn-ghost', () => { shopCat = 'gifts'; }, 'أطقم الهدايا')))),
         trustStrip(),
+        h('section', { class: 'oud-section oud-aud-sec' },
+            h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'لمن تتسوق اليوم؟')),
+            h('div', { class: 'oud-aud' }, AUD_TILES.map(t =>
+                link('/shop', 'oud-aud-tile', () => { shopAud = t.key; shopCat = 'all'; },
+                    h('img', { src: PHOTOS[t.photo], alt: t.label, class: 'oud-aud-img', loading: 'lazy' }),
+                    h('span', { class: 'oud-aud-label' }, t.label),
+                    h('span', { class: 'oud-aud-blurb' }, t.blurb))))),
         h('section', { class: 'oud-section' },
             h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'تسوّق حسب القسم')),
             h('div', { class: 'oud-cats' }, CATEGORIES.map(c =>
@@ -283,7 +376,12 @@ function homePage() {
             h('div', { class: 'oud-section-head' },
                 h('h2', { class: 'oud-section-title' }, 'الأكثر مبيعاً'),
                 link('/shop', 'oud-link-more', null, 'عرض الكل')),
-            h('div', { class: 'oud-grid' }, featured.map(productCard))),
+            rail('الأكثر مبيعاً', featured.map(productCard))),
+        fresh.length > 0 ? h('section', { class: 'oud-section' },
+            h('div', { class: 'oud-section-head' },
+                h('h2', { class: 'oud-section-title' }, 'وصل حديثاً ومميز'),
+                link('/shop', 'oud-link-more', null, 'عرض الكل')),
+            rail('وصل حديثاً ومميز', fresh.map(productCard))) : null,
         gift && !gift.hidden ? h('section', { class: 'oud-section' },
             h('div', { class: 'oud-giftbanner' },
                 h('img', { src: PHOTOS[gift.photo], alt: gift.name, class: 'oud-giftbanner-img', loading: 'lazy' }),
@@ -292,7 +390,7 @@ function homePage() {
                     h('h2', { class: 'oud-section-title' }, gift.name),
                     h('p', { class: 'oud-giftbanner-line' }, gift.desc),
                     h('p', null, priceNode(gift.price, gift.oldPrice, true)),
-                    link('/product', 'oud-btn oud-btn-gold', () => { selectedId = gift.id; }, 'اكتشف الطقم')))) : null,
+                    link('/product', 'oud-btn oud-btn-gold', () => { selectedId = gift.id; }, 'اكتشف الطقم', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←'))))) : null,
         h('section', { class: 'oud-section oud-whyus' },
             h('h2', { class: 'oud-section-title' }, 'لماذا دار العود؟'),
             h('div', { class: 'oud-whygrid' },
@@ -310,8 +408,10 @@ const SORTS = [
 ];
 function shopPage() {
     const catOptions = [{ value: 'all', label: 'الكل' }, ...CATEGORIES.map(c => ({ value: c.key, label: c.name }))];
+    const AUDS = [{ value: 'all', label: 'الكل' }, { value: 'men', label: 'له' }, { value: 'women', label: 'لها' }, { value: 'unisex', label: 'للجميع' }];
     let list = products.filter(p => !p.hidden);
     if (shopCat !== 'all') list = list.filter(p => p.category === shopCat);
+    if (shopAud !== 'all') list = list.filter(p => (p.audience || 'unisex') === shopAud);
     const q = ui.shopQuery.trim();
     if (q) list = list.filter(p => p.name.includes(q) || p.desc.includes(q) || p.notes.includes(q));
     list = list.slice().sort((a, b) => {
@@ -325,6 +425,7 @@ function shopPage() {
         h('p', { class: 'oud-page-sub' }, list.length + ' منتجاً، كلها بيانات تجريبية للعرض.'),
         h('div', { class: 'oud-filters' },
             choiceRow('القسم', catOptions, shopCat, v => { shopCat = v; render(); }),
+            choiceRow('لمن؟', AUDS, shopAud, v => { shopAud = v; render(); }),
             choiceRow('الترتيب', SORTS, ui.shopSort, v => { ui.shopSort = v; render(); }),
             textField('بحث', ui.shopQuery, v => { ui.shopQuery = v; })),
         list.length === 0
@@ -355,7 +456,8 @@ function productPage() {
                     h('p', { class: 'oud-pdp-desc' }, product.desc),
                     h('div', { class: 'oud-pdp-notes' },
                         h('p', { class: 'oud-pdp-notes-title' }, 'الوصف العطري'),
-                        h('p', null, product.notes)),
+                        h('p', null, product.notes),
+                        h('p', { class: 'oud-pdp-meta' }, 'العائلة: ' + (CATEGORIES.find(c => c.key === product.category) || {}).name + ' · يناسب: ' + ({ men: 'الرجال', women: 'النساء', unisex: 'الجميع' })[product.audience || 'unisex'])),
                     h('div', { class: 'oud-pdp-buy' },
                         h('div', { class: 'oud-qty', dir: 'ltr' },
                             h('button', { type: 'button', class: 'oud-qty-btn', 'aria-label': 'زيادة الكمية', onclick: () => { ui.pdpQty = Math.min(qty + 1, 20); render(); } }, '+'),
@@ -371,10 +473,28 @@ function productPage() {
                             },
                         }, soldOut ? 'نفدت الكمية' : added ? 'في سلتك ✓' : 'أضف إلى السلة')),
                     h('p', { class: 'oud-pdp-meta' },
-                        (product.stock > 0 && product.stock <= 15 ? 'بقي ' + product.stock + ' قطعة فقط · ' : '') + 'شحن خلال 2 إلى 4 أيام · إرجاع مجاني 14 يوماً')))),
+                        (product.stock > 0 && product.stock <= 15 ? 'بقي ' + product.stock + ' قطعة فقط · ' : '') + 'شحن خلال 2 إلى 4 أيام · إرجاع مجاني 14 يوماً'),
+                    h('p', { class: 'oud-pdp-giftline' }, '🎁 تغليف هدايا وبطاقة إهداء مجانية مع هذا المنتج.')))),
         related.length > 0 ? h('section', { class: 'oud-section' },
             h('h2', { class: 'oud-section-title' }, 'قد يعجبك أيضاً'),
-            h('div', { class: 'oud-grid' }, related.map(productCard))) : null);
+            h('div', { class: 'oud-grid' }, related.map(productCard))) : null,
+        stickyBar(product, qty, added, soldOut));
+}
+function stickyBar(product, qty, added, soldOut) {
+    const bar = h('div', { class: 'oud-stickybar', role: 'region', 'aria-label': 'إضافة سريعة للسلة' },
+        h('div', { class: 'oud-stickybar-info' },
+            h('img', { src: PHOTOS[product.photo], alt: '', class: 'oud-stickybar-img' }),
+            h('div', null, h('p', { class: 'oud-stickybar-name' }, product.name), h('p', null, priceNode(product.price, product.oldPrice)))),
+        h('button', {
+            type: 'button', class: 'oud-btn oud-btn-gold', disabled: soldOut ? '' : null,
+            onclick: () => { addToCart(product.id, qty); ui.added[product.id] = true; render(); },
+        }, soldOut ? 'نفدت الكمية' : added ? 'في سلتك ✓' : 'أضف إلى السلة'));
+    setTimeout(() => {
+        const buy = document.querySelector('.oud-pdp-buy');
+        if (!buy || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('oud-stickybar-in', !e.isIntersecting)), { threshold: 0 }).observe(buy);
+    }, 0);
+    return bar;
 }
 
 function cartPage() {
@@ -438,7 +558,7 @@ function cartPage() {
                 choiceRow('طريقة الدفع', PAYMENT_METHODS, ui.cartMethod, v => { ui.cartMethod = v; render(); }),
                 ui.cartMethod === 'tamara' ? h('p', { class: 'oud-hint' }, '4 دفعات، كل دفعة ', h('bdi', null, (total / 4).toFixed(2)), ' ر.س بدون رسوم على العميل.') : null,
                 ui.cartMethod === 'cod' ? h('p', { class: 'oud-hint' }, 'يدفع العميل لمندوب الشحن عند الاستلام، وتُضاف رسوم تحصيل للمتجر.') : null,
-                h('button', { type: 'button', class: 'oud-btn oud-btn-gold oud-btn-block', onclick: placeOrder }, 'تأكيد الطلب (تجريبي)'),
+                h('button', { type: 'button', class: 'oud-btn oud-btn-gold oud-btn-block', onclick: placeOrder }, 'تأكيد الطلب (تجريبي)', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←')),
                 h('p', { class: 'oud-hint' }, 'دفع محاكاة بالكامل: لا تُطلب بطاقة ولا يُخصم أي مبلغ. في النسخة الحقيقية تظهر هنا صفحة بوابة الدفع المرخصة. التفاصيل في صفحة ', link('/payments', null, null, 'الدفع في السعودية'), '.'))));
 }
 
@@ -728,6 +848,13 @@ function render() {
     const page = (pages[route] || homePage)();
     document.getElementById('root').replaceChildren(
         h('div', { class: 'page' }, demoBanner(), storeNav(), page, footer()));
+    setupReveals();
 }
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 render();
+
+/* back to top */
+const totopBtn = h('button', { type: 'button', class: 'oud-totop', 'aria-label': 'العودة إلى الأعلى', title: 'العودة إلى الأعلى',
+    onclick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }, '↑');
+document.body.append(totopBtn);
+window.addEventListener('scroll', () => { totopBtn.classList.toggle('oud-totop-in', window.scrollY > 480); }, { passive: true });
