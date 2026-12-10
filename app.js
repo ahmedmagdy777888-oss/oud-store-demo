@@ -1,5 +1,5 @@
 'use strict';
-/* ===== دار العود، نسخة تجريبية ثابتة. كل البيانات وهمية للعرض فقط ===== */
+/* ===== أبو مالك، نسخة تجريبية ثابتة. كل البيانات وهمية للعرض فقط ===== */
 
 const PHOTO_KEYS = ['p-cambodi','p-hindi','p-mukhallat','p-bakhoor','p-moroki','p-kalimantan','p-mabkhara','p-amber','p-rose','p-giftset','p-discovery','p-musk'];
 const PHOTOS = {};
@@ -20,7 +20,7 @@ const PHOTO_OPTIONS = [
 ];
 
 const CATEGORIES = [
-    { key: 'oils', name: 'دهن العود', photo: 'p-cambodi', blurb: 'دهن عود نقي معتّق: كمبودي، هندي، وخلطات الدار.' },
+    { key: 'oils', name: 'دهن العود', photo: 'p-cambodi', blurb: 'دهن عود نقي معتّق: كمبودي، هندي، وخلطات أبو مالك.' },
     { key: 'bakhoor', name: 'البخور وأخشاب العود', photo: 'p-bakhoor', blurb: 'بخور معتّق وقطع عود مروكي وكلمنتان للتبخير اليومي والمناسبات.' },
     { key: 'burners', name: 'المباخر', photo: 'p-mabkhara', blurb: 'مباخر نحاسية ومطلية بالذهب بتصاميم تراثية.' },
     { key: 'gifts', name: 'الهدايا والأطقم', photo: 'p-giftset', blurb: 'أطقم هدايا فاخرة وأطقم اكتشاف للتجربة قبل الشراء.' },
@@ -33,8 +33,8 @@ const DEFAULT_PRODUCTS = [
     { id: 'hindi', audience: 'men', name: 'دهن عود هندي براشين', category: 'oils', price: 980, unit: 'تولة 12 مل', photo: 'p-hindi', stock: 9, sold: 122, rating: 4.8, reviews: 196,
       desc: 'دهن عود هندي كلاسيكي من آسام، بتقطير تقليدي بطيء يحافظ على قوة النفاذ والثبات العالي.',
       notes: 'نفاذ قوي بطابع حيواني فاخر، يتحول مع الوقت إلى حلاوة خشبية عميقة.' },
-    { id: 'mukhallat', audience: 'women', name: 'خلطة دار العود الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310, rating: 4.7, reviews: 412,
-      desc: 'خلطة الدار الخاصة: دهن عود مخلوط بالعنبر والمسك ولمسة زعفران. الخيار اليومي الأنسب لعشاق العود.',
+    { id: 'mukhallat', audience: 'women', name: 'خلطة أبو مالك الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310, rating: 4.7, reviews: 412,
+      desc: 'خلطة أبو مالك الخاصة: دهن عود مخلوط بالعنبر والمسك ولمسة زعفران. الخيار اليومي الأنسب لعشاق العود.',
       notes: 'توازن بين الدخان والحلاوة، ثبات 8 ساعات، مناسب للاستخدام اليومي.' },
     { id: 'bakhoor', audience: 'unisex', name: 'بخور ملكي معتّق', category: 'bakhoor', price: 240, unit: '50 جم', photo: 'p-bakhoor', badge: 'جديد', stock: 60, sold: 95, rating: 4.9, reviews: 358,
       desc: 'رقائق بخور منقوعة في زيوت عطرية مركزة لأربعة أسابيع. دخان كثيف ورائحة تملأ المجلس وتلتصق بالثياب.',
@@ -52,7 +52,7 @@ const DEFAULT_PRODUCTS = [
       desc: 'علبة مخملية تضم دهن عود 6 مل، بخوراً ملكياً 25 جم، ومبخرة نحاسية صغيرة. تغليف هدايا وبطاقة إهداء مجاناً.',
       notes: 'الطقم الأكثر اختياراً لمناسبات العيد والترقيات والزيارات الرسمية.' },
     { id: 'discovery', audience: 'unisex', name: 'طقم اكتشاف الروائح', category: 'gifts', price: 120, unit: '6 × 2 مل', photo: 'p-discovery', stock: 80, sold: 402, rating: 4.8, reviews: 521,
-      desc: 'ست عينات من أفضل دهون العود وخلطات الدار الزيتية في علبة أنيقة. جرّب قبل أن تقتني الحجم الكامل.',
+      desc: 'ست عينات من أفضل دهون العود وخلطات أبو مالك الزيتية في علبة أنيقة. جرّب قبل أن تقتني الحجم الكامل.',
       notes: 'تُخصم قيمته من أول طلب كامل فوق 300 ر.س.' },
     { id: 'musk', audience: 'women', name: 'مسك أبيض فاخر', category: 'oils', price: 95, unit: '12 مل', photo: 'p-musk', stock: 100, sold: 511, rating: 4.9, reviews: 634,
       desc: 'مسك أبيض نقي برائحة نظيفة ناعمة، يستخدم وحده أو كقاعدة تثبيت تحت أي عطر زيتي.',
@@ -69,7 +69,7 @@ const SEED_ORDERS = [
     { id: 'DO-1037', customer: 'خالد الدوسري', city: 'مكة المكرمة', items: 'عود مروكي سوبر × 2', total: 1105, method: 'فيزا', status: 'مكتمل', date: '5 ديسمبر' },
 ];
 
-const DEFAULT_SETTINGS = { storeName: 'دار العود', announcement: 'شحن مجاني للطلبات فوق 300 ر.س داخل السعودية', shippingFee: 25, freeAbove: 300 };
+const DEFAULT_SETTINGS = { storeName: 'أبو مالك', announcement: 'شحن مجاني للطلبات فوق 300 ر.س داخل السعودية', shippingFee: 25, freeAbove: 300 };
 
 const PAYMENT_METHODS = [
     { value: 'mada', label: 'مدى' },
@@ -389,7 +389,7 @@ function homePage() {
                     h('p', null, priceNode(gift.price, gift.oldPrice, true)),
                     link('/product', 'oud-btn oud-btn-gold', () => { selectedId = gift.id; }, 'اكتشف الطقم', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←'))))) : null,
         h('section', { class: 'oud-section oud-whyus' },
-            h('h2', { class: 'oud-section-title' }, 'لماذا دار العود؟'),
+            h('h2', { class: 'oud-section-title' }, 'لماذا أبو مالك؟'),
             h('div', { class: 'oud-whygrid' },
                 h('div', null, h('p', { class: 'oud-why-num' }, '١.'), h('p', { class: 'oud-why-t' }, 'مصادر موثقة'), h('p', { class: 'oud-why-l' }, 'كل دفعة عود تأتي بشهادة منشأ ودرجة، من الغابة إلى بابك.')),
                 h('div', null, h('p', { class: 'oud-why-num' }, '٢.'), h('p', { class: 'oud-why-t' }, 'تقادم حقيقي'), h('p', { class: 'oud-why-l' }, 'دهون معتّقة في مستودعاتنا لسنوات، لا خلطات مستعجلة.')),
