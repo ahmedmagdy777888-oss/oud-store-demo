@@ -1,72 +1,73 @@
 'use strict';
 /* ===== أبو مالك، نسخة تجريبية ثابتة. كل البيانات وهمية للعرض فقط ===== */
 
-const PHOTO_KEYS = ['p-cambodi','p-hindi','p-mukhallat','p-bakhoor','p-moroki','p-kalimantan','p-mabkhara','p-amber','p-rose','p-giftset','p-discovery','p-musk'];
+const PHOTO_KEYS = ['p-bakhoor','p-blend','p-maamoul','p-moroki','p-kalimantan','p-chips','p-mabkhara','p-burner2','p-giftset','p-discovery'];
 const PHOTOS = {};
 PHOTO_KEYS.forEach(k => { PHOTOS[k] = '' + k + '.jpg'; });
 const HERO = 'hero.jpg';
 
 const PHOTO_OPTIONS = [
-    { value: 'p-cambodi', label: 'دهن عود كمبودي' },
-    { value: 'p-hindi', label: 'دهن عود هندي' },
-    { value: 'p-mukhallat', label: 'خلطة زيتية' },
     { value: 'p-bakhoor', label: 'بخور في مرطبان' },
-    { value: 'p-moroki', label: 'عود مروكي' },
-    { value: 'p-kalimantan', label: 'عود كلمنتان' },
-    { value: 'p-mabkhara', label: 'مبخرة' },
-    { value: 'p-giftset', label: 'طقم هدايا' },
+    { value: 'p-blend', label: 'بخور بالعنبر والزعفران' },
+    { value: 'p-maamoul', label: 'معمول في طبق نحاسي' },
+    { value: 'p-moroki', label: 'أخشاب عود مروكي' },
+    { value: 'p-kalimantan', label: 'أخشاب عود كلمنتان' },
+    { value: 'p-chips', label: 'أخشاب عود هندي' },
+    { value: 'p-mabkhara', label: 'مبخرة نحاسية ذهبية' },
+    { value: 'p-burner2', label: 'مبخرة رخام عصرية' },
+    { value: 'p-giftset', label: 'طقم ضيافة' },
     { value: 'p-discovery', label: 'طقم اكتشاف' },
-    { value: 'p-musk', label: 'مسك أبيض' },
 ];
 
 const CATEGORIES = [
-    { key: 'oils', name: 'دهن العود', photo: 'p-cambodi', blurb: 'دهن عود نقي معتّق: كمبودي، هندي، وخلطات أبو مالك.' },
-    { key: 'bakhoor', name: 'البخور وأخشاب العود', photo: 'p-bakhoor', blurb: 'بخور معتّق وقطع عود مروكي وكلمنتان للتبخير اليومي والمناسبات.' },
-    { key: 'burners', name: 'المباخر', photo: 'p-mabkhara', blurb: 'مباخر نحاسية ومطلية بالذهب بتصاميم تراثية.' },
-    { key: 'gifts', name: 'الهدايا والأطقم', photo: 'p-giftset', blurb: 'أطقم هدايا فاخرة وأطقم اكتشاف للتجربة قبل الشراء.' },
+    { key: 'bakhoor', name: 'البخور المعطر', photo: 'p-bakhoor', blurb: 'خلطات الدار المنقوعة على مهل، دخانها يُعرف من باب البيت.' },
+    { key: 'maamoul', name: 'المعمول', photo: 'p-maamoul', blurb: 'معمول يُعجن ويُكبس بالطريقة القديمة، قطعة واحدة تكفي الدار.' },
+    { key: 'chips', name: 'أخشاب العود', photo: 'p-moroki', blurb: 'مروكي وكلمنتان وهندي بدرجات موثقة، للجمر الصافي.' },
+    { key: 'sets', name: 'الأطقم والهدايا', photo: 'p-giftset', blurb: 'أطقم ضيافة واكتشاف تُغلَّف كما تستحق الهدية.' },
+    { key: 'burners', name: 'المباخر', photo: 'p-mabkhara', blurb: 'نحاس مطلي بالذهب ورخام عصري، إكسسوار المجلس الأول.' },
 ];
 
 const DEFAULT_PRODUCTS = [
-    { id: 'cambodi', audience: 'men', name: 'دهن عود كمبودي معتّق', category: 'oils', price: 1450, oldPrice: 1650, unit: 'تولة 12 مل', photo: 'p-cambodi', badge: 'الأكثر مبيعاً', stock: 14, sold: 186, rating: 4.9, reviews: 231,
-      desc: 'دهن عود كمبودي نقي معتّق لأكثر من عشر سنوات، مقطر من أخشاب مختارة من غابات كمبوديا. قطرة واحدة تكفي ليوم كامل.',
-      notes: 'افتتاحية دخانية عميقة، قلب خشبي رطب، قاعدة عنبرية دافئة تدوم أكثر من 12 ساعة.' },
-    { id: 'hindi', audience: 'men', name: 'دهن عود هندي براشين', category: 'oils', price: 980, unit: 'تولة 12 مل', photo: 'p-hindi', stock: 9, sold: 122, rating: 4.8, reviews: 196,
-      desc: 'دهن عود هندي كلاسيكي من آسام، بتقطير تقليدي بطيء يحافظ على قوة النفاذ والثبات العالي.',
-      notes: 'نفاذ قوي بطابع حيواني فاخر، يتحول مع الوقت إلى حلاوة خشبية عميقة.' },
-    { id: 'mukhallat', audience: 'women', name: 'خلطة أبو مالك الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310, rating: 4.7, reviews: 412,
-      desc: 'خلطة أبو مالك الخاصة: دهن عود مخلوط بالعنبر والمسك ولمسة زعفران. الخيار اليومي الأنسب لعشاق العود.',
-      notes: 'توازن بين الدخان والحلاوة، ثبات 8 ساعات، مناسب للاستخدام اليومي.' },
-    { id: 'bakhoor', audience: 'unisex', name: 'بخور ملكي معتّق', category: 'bakhoor', price: 240, unit: '50 جم', photo: 'p-bakhoor', badge: 'جديد', stock: 60, sold: 95, rating: 4.9, reviews: 358,
-      desc: 'رقائق بخور منقوعة في زيوت عطرية مركزة لأربعة أسابيع. دخان كثيف ورائحة تملأ المجلس وتلتصق بالثياب.',
-      notes: 'عود، عنبر، ورد، ولمسة مسك. مثالي للمجالس والمناسبات.' },
-    { id: 'moroki', audience: 'men', name: 'عود مروكي سوبر', category: 'bakhoor', price: 540, oldPrice: 620, unit: '100 جم', photo: 'p-moroki', badge: 'درجة أولى', stock: 22, sold: 74, rating: 4.8, reviews: 175,
-      desc: 'قطع عود مروكي من مرتفعات آسيا، درجة سوبر، دهنية الملمس وسريعة الاشتعال برائحة حلوة ثابتة.',
-      notes: 'حلاوة خشبية واضحة مع نفحات دخانية ناعمة، مناسب للتبخير اليومي.' },
-    { id: 'kalimantan', audience: 'unisex', name: 'عود كلمنتان فاخر', category: 'bakhoor', price: 410, unit: '100 جم', photo: 'p-kalimantan', stock: 18, sold: 58, rating: 4.7, reviews: 143,
-      desc: 'أخشاب عود كلمنتان مختارة يدوياً، متوسطة الحجم، تعطي دخاناً أبيض كثيفاً ورائحة ترابية راقية.',
-      notes: 'طابع ترابي خشبي هادئ، خيار محبي الرائحة الكلاسيكية غير الحادة.' },
-    { id: 'mabkhara', audience: 'unisex', name: 'مبخرة نحاسية مطلية بالذهب', category: 'burners', price: 185, unit: 'قطعة', photo: 'p-mabkhara', stock: 35, sold: 143, rating: 4.9, reviews: 98,
-      desc: 'مبخرة نحاسية بنقوش هندسية مطلية بالذهب، قاعدة عازلة للحرارة ومقبض مريح. تصلح للاستخدام اليومي وللضيافة.',
-      notes: 'ارتفاع 22 سم، تتحمل الفحم الطبيعي والكهربائي.' },
-    { id: 'giftset', audience: 'unisex', name: 'طقم الهدايا الملكي', category: 'gifts', price: 890, oldPrice: 1040, unit: 'طقم 3 قطع', photo: 'p-giftset', badge: 'هدية مثالية', stock: 16, sold: 52, rating: 5.0, reviews: 87,
-      desc: 'علبة مخملية تضم دهن عود 6 مل، بخوراً ملكياً 25 جم، ومبخرة نحاسية صغيرة. تغليف هدايا وبطاقة إهداء مجاناً.',
-      notes: 'الطقم الأكثر اختياراً لمناسبات العيد والترقيات والزيارات الرسمية.' },
-    { id: 'discovery', audience: 'unisex', name: 'طقم اكتشاف الروائح', category: 'gifts', price: 120, unit: '6 × 2 مل', photo: 'p-discovery', stock: 80, sold: 402, rating: 4.8, reviews: 521,
-      desc: 'ست عينات من أفضل دهون العود وخلطات أبو مالك الزيتية في علبة أنيقة. جرّب قبل أن تقتني الحجم الكامل.',
+    { id: 'royal-bakhoor', audience: 'occasion', name: 'بخور أبو مالك الملكي', category: 'bakhoor', price: 240, oldPrice: 290, unit: '50 جم', photo: 'p-bakhoor', badge: 'الأكثر مبيعاً', stock: 60, sold: 186, rating: 4.9, reviews: 231,
+      desc: 'رقائق العود تنقع في زيوتها أربعة أسابيع على مهل، فإذا مسّها الجمر فاض الدخان عبقاً يملأ المجلس ويعلق بالثياب طوال المساء.',
+      notes: 'عود وعنبر وورد طائفي ولمسة مسك. دخان أبيض كثيف، وفوحانه يُعرف من باب الدار.' },
+    { id: 'amber-blend', audience: 'daily', name: 'بخور العنبر والزعفران', category: 'bakhoor', price: 195, unit: '50 جم', photo: 'p-blend', badge: 'جديد', stock: 45, sold: 74, rating: 4.8, reviews: 96,
+      desc: 'خلطة الدار الأقرب إلى القلب: عنبر يدفئ الدخان وزعفران يكسوه روح الضيافة، لمجلس يومي لا يشبه غيره.',
+      notes: 'حلاوة دافئة ودخان متوسط الكثافة، خيار التبخير اليومي بعد العصر.' },
+    { id: 'maamoul', audience: 'daily', name: 'معمول المجلس', category: 'maamoul', price: 160, unit: '250 جم', photo: 'p-maamoul', stock: 70, sold: 402, rating: 4.8, reviews: 521,
+      desc: 'معمول يُعجن ويُكبس على الطريقة القديمة. قطعة واحدة على الجمر تكفي لتعطير الدار من بابها إلى سطحها.',
+      notes: 'بطيء الذوبان طويل الفوحان، رفيق المجالس اليومية والضيوف المفاجئين.' },
+    { id: 'moroki', audience: 'occasion', name: 'عود مروكي سوبر', category: 'chips', price: 540, oldPrice: 620, unit: '100 جم', photo: 'p-moroki', badge: 'درجة أولى', stock: 22, sold: 143, rating: 4.8, reviews: 175,
+      desc: 'قطع مروكي دهنية الملمس من مرتفعات آسيا، تشتعل سريعاً وتفيض بحلاوة خشبية يعرفها أهل الذوق.',
+      notes: 'حلاوة واضحة مع نفحات دخانية ناعمة، درجة تُقدَّم للضيوف الكرام.' },
+    { id: 'kalimantan', audience: 'occasion', name: 'عود كلمنتان فاخر', category: 'chips', price: 410, unit: '100 جم', photo: 'p-kalimantan', stock: 18, sold: 58, rating: 4.7, reviews: 143,
+      desc: 'من غابات كلمنتان العتيقة، أخشاب تُقطَّع بيد الخبراء فتمنح دخاناً أبيض كثيفاً ورائحة ترابية راقية.',
+      notes: 'طابع ترابي خشبي هادئ، لمن يحب الرائحة الكلاسيكية غير الحادة.' },
+    { id: 'hindi-chips', audience: 'occasion', name: 'عود هندي معتّق', category: 'chips', price: 720, unit: '100 جم', photo: 'p-chips', badge: 'للخبراء', stock: 9, sold: 41, rating: 4.9, reviews: 88,
+      desc: 'أخشاب هندية قضت سنوات في التعتيق حتى اسودّت بالدهن، لمن يطلب الدخان الثقيل الذي يبقى في المكان بعد رحيل الضيوف.',
+      notes: 'نفاذ قوي بطابع فاخر عميق، يُستخدم بحبات قليلة على جمر هادئ.' },
+    { id: 'mabkhara', audience: 'gift', name: 'مبخرة نحاسية مطلية بالذهب', category: 'burners', price: 185, unit: 'قطعة', photo: 'p-mabkhara', stock: 35, sold: 98, rating: 4.9, reviews: 112,
+      desc: 'نحاس منقوش بزخارف هندسية ومطلي بالذهب، تحمل الجمر بثبات وتجلس في المجلس كأنها قطعة من تراثه.',
+      notes: 'ارتفاع 22 سم، قاعدة عازلة للحرارة، تتحمل الفحم الطبيعي والكهربائي.' },
+    { id: 'burner-modern', audience: 'gift', name: 'مبخرة رخام ونحاس', category: 'burners', price: 230, unit: 'قطعة', photo: 'p-burner2', badge: 'جديد', stock: 20, sold: 26, rating: 4.7, reviews: 31,
+      desc: 'رخام أبيض ونحاس مصقول في تصميم عصري هادئ، لمن يحب دخانه تقليدياً ومبخرته على ذوق اليوم.',
+      notes: 'قاعدة رخامية ثابتة ووعاء نحاسي قابل للفك والتنظيف.' },
+    { id: 'giftset', audience: 'gift', name: 'طقم الضيافة الملكي', category: 'sets', price: 690, oldPrice: 820, unit: 'طقم 3 قطع', photo: 'p-giftset', badge: 'هدية مثالية', stock: 16, sold: 52, rating: 5.0, reviews: 87,
+      desc: 'علبة مخملية تضم بخور أبو مالك الملكي 50 جم، ومعمول المجلس 125 جم، ومبخرة نحاسية صغيرة. تُغلَّف وتُبعث ببطاقة إهداء بخط اليد.',
+      notes: 'الطقم الأكثر اختياراً للأعياد والترقيات والزيارات الرسمية.' },
+    { id: 'discovery', audience: 'all', name: 'طقم اكتشاف البخور', category: 'sets', price: 120, unit: '6 عينات', photo: 'p-discovery', stock: 80, sold: 310, rating: 4.8, reviews: 412,
+      desc: 'ست عينات من أشهر خلطات البخور والمعمول في مرطبانات صغيرة أنيقة. جرّبها على جمرك قبل أن تختار حجمك الكبير.',
       notes: 'تُخصم قيمته من أول طلب كامل فوق 300 ر.س.' },
-    { id: 'musk', audience: 'women', name: 'مسك أبيض فاخر', category: 'oils', price: 95, unit: '12 مل', photo: 'p-musk', stock: 100, sold: 511, rating: 4.9, reviews: 634,
-      desc: 'مسك أبيض نقي برائحة نظيفة ناعمة، يستخدم وحده أو كقاعدة تثبيت تحت أي عطر زيتي.',
-      notes: 'رائحة قطنية نظيفة تدوم طوال اليوم، مناسب بعد الاستحمام.' },
 ];
 
 const ORDER_STATUSES = ['جديد', 'قيد التجهيز', 'تم الشحن', 'مكتمل', 'ملغي'];
 
 const SEED_ORDERS = [
-    { id: 'DO-1041', customer: 'عبدالله المطيري', city: 'الرياض', items: 'دهن عود كمبودي معتّق × 1', total: 1450, method: 'مدى', status: 'جديد', date: '9 ديسمبر' },
-    { id: 'DO-1040', customer: 'نورة القحطاني', city: 'جدة', items: 'طقم الهدايا الملكي × 1، بخور ملكي معتّق × 2', total: 1345, method: 'Apple Pay', status: 'قيد التجهيز', date: '8 ديسمبر' },
-    { id: 'DO-1039', customer: 'محمد العتيبي', city: 'الدمام', items: 'دهن عود هندي براشين × 1، مسك أبيض فاخر × 1', total: 1075, method: 'تمارا', status: 'تم الشحن', date: '7 ديسمبر' },
-    { id: 'DO-1038', customer: 'سارة الشمري', city: 'الخبر', items: 'طقم اكتشاف الروائح × 1', total: 145, method: 'الدفع عند الاستلام', status: 'مكتمل', date: '6 ديسمبر' },
-    { id: 'DO-1037', customer: 'خالد الدوسري', city: 'مكة المكرمة', items: 'عود مروكي سوبر × 2', total: 1105, method: 'فيزا', status: 'مكتمل', date: '5 ديسمبر' },
+    { id: 'DO-1041', customer: 'عبدالله المطيري', city: 'الرياض', items: 'بخور أبو مالك الملكي × 2', total: 480, method: 'مدى', status: 'جديد', date: '9 ديسمبر' },
+    { id: 'DO-1040', customer: 'نورة القحطاني', city: 'جدة', items: 'طقم الضيافة الملكي × 1، معمول المجلس × 1', total: 850, method: 'Apple Pay', status: 'قيد التجهيز', date: '8 ديسمبر' },
+    { id: 'DO-1039', customer: 'محمد العتيبي', city: 'الدمام', items: 'عود هندي معتّق × 1', total: 720, method: 'تمارا', status: 'تم الشحن', date: '7 ديسمبر' },
+    { id: 'DO-1038', customer: 'سارة الشمري', city: 'الخبر', items: 'طقم اكتشاف البخور × 1', total: 120, method: 'الدفع عند الاستلام', status: 'مكتمل', date: '6 ديسمبر' },
+    { id: 'DO-1037', customer: 'خالد الدوسري', city: 'مكة المكرمة', items: 'عود مروكي سوبر × 2', total: 1080, method: 'فيزا', status: 'مكتمل', date: '5 ديسمبر' },
 ];
 
 const DEFAULT_SETTINGS = { storeName: 'أبو مالك', announcement: 'شحن مجاني للطلبات فوق 300 ر.س داخل السعودية', shippingFee: 25, freeAbove: 300 };
@@ -89,15 +90,15 @@ function load(key, fallback) {
 }
 function persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
-let products = load('oud-products.v1', DEFAULT_PRODUCTS);
-let cart = load('oud-cart.v1', []);
-let orders = load('oud-orders.v1', SEED_ORDERS);
-let settings = load('oud-settings.v1', DEFAULT_SETTINGS);
+let products = load('oud-products.v2', DEFAULT_PRODUCTS);
+let cart = load('oud-cart.v2', []);
+let orders = load('oud-orders.v2', SEED_ORDERS);
+let settings = load('oud-settings.v2', DEFAULT_SETTINGS);
 
-const setProducts = v => { products = v; persist('oud-products.v1', v); };
-const setCart = v => { cart = v; persist('oud-cart.v1', v); };
-const setOrders = v => { orders = v; persist('oud-orders.v1', v); };
-const setSettings = v => { settings = v; persist('oud-settings.v1', v); };
+const setProducts = v => { products = v; persist('oud-products.v2', v); };
+const setCart = v => { cart = v; persist('oud-cart.v2', v); };
+const setOrders = v => { orders = v; persist('oud-orders.v2', v); };
+const setSettings = v => { settings = v; persist('oud-settings.v2', v); };
 
 /* session-only UI state */
 let selectedId = null;
@@ -114,7 +115,7 @@ const ui = {
     cartMethod: 'mada', cartName: '', cartPhone: '', cartCity: '', placed: null,
     pin: '', adminTab: 'dash',
     addShow: false, editId: null,
-    addForm: { name: '', category: 'oils', price: '', unit: '', desc: '', notes: '', badge: '', stock: '10', photo: 'p-bakhoor' },
+    addForm: { name: '', category: 'bakhoor', price: '', unit: '', desc: '', notes: '', badge: '', stock: '10', photo: 'p-bakhoor' },
     editForm: null,
     settingsForm: null,
     added: {},
@@ -211,8 +212,8 @@ function todayAr() {
 /* ===== promo ticker ===== */
 const TICKS = [
     'شحن مجاني للطلبات فوق 300 ر.س داخل السعودية',
-    'طقم اكتشاف دهون العود: تُخصم قيمته من طلبك الأول',
-    'تغليف هدايا وبطاقة إهداء مجانية مع كل طقم',
+    'طقم اكتشاف البخور: ست عينات تُخصم قيمتها من طلبك الأول',
+    'تغليف هدايا وبطاقة إهداء بخط اليد مع كل طقم',
     'إرجاع مجاني خلال 14 يوماً للمنتجات غير المفتوحة',
 ];
 
@@ -248,7 +249,7 @@ function footer() {
         h('div', { class: 'oud-footer-cols' },
             h('div', null,
                 h('p', { class: 'oud-footer-title' }, settings.storeName),
-                h('p', { class: 'oud-footer-line' }, 'متجر سعودي متخصص في العود والبخور الفاخر. جميع المحتويات في هذه النسخة تجريبية لغرض العرض.')),
+                h('p', { class: 'oud-footer-line' }, 'دار سعودية متخصصة في البخور المعطر والمعمول وأخشاب العود. جميع المحتويات في هذه النسخة تجريبية لغرض العرض.')),
             h('div', null,
                 h('p', { class: 'oud-footer-title' }, 'روابط'),
                 h('p', { class: 'oud-footer-line' }, link('/shop', null, null, 'المتجر')),
@@ -293,13 +294,13 @@ function productCard(p) {
             }, soldOut ? 'غير متوفر' : added ? 'أُضيف إلى السلة ✓' : 'أضف إلى السلة')));
 }
 const TRUST_ICONS = {
-    truck: '<svg viewBox="0 0 64 64"><path d="M8 18h30v26H8z"/><path d="M38 28h10l8 9v7H38z"/><circle class="wheel" cx="19" cy="48" r="5"/><circle class="wheel" cx="47" cy="48" r="5"/><path class="speed" d="M2 26h5M4 34h4"/></svg>',
-    card: '<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="6"/><path d="M6 25h52"/><path d="M14 40h10"/><path class="shine" d="M40 14l8 36" stroke="#fff" stroke-opacity=".7"/></svg>',
-    gift: '<svg viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="28" rx="3"/><path class="lid" d="M12 20h40v8H12z"/><path d="M32 20v36"/><path class="bow" d="M32 20c-6-10-16-8-14-2 1 4 8 4 14 2zm0 0c6-10 16-8 14-2-1 4-8 4-14 2z"/></svg>',
-    shield: '<svg viewBox="0 0 64 64"><path d="M32 6l20 8v14c0 14-9 24-20 30-11-6-20-16-20-30V14z"/><path class="check" d="M22 32l7 7 13-14"/></svg>',
+    truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M6.5 14.5h4"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="9.5" rx="1.5"/><path d="M3.5 7h17v3h-17z"/><path d="M12 7v12.5"/><path d="M12 7c-2.5-3.5-6.5-3-5.5-.5C7.2 8.2 10 7.8 12 7zm0 0c2.5-3.5 6.5-3 5.5-.5C16.8 8.2 14 7.8 12 7z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.2c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.8z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></svg>',
 };
 function svgIcon(key) {
-    const s = h('span', { class: 'oud-icon oud-icon--' + key, 'aria-hidden': 'true' });
+    const s = h('span', { class: 'oud-trust-icon', 'aria-hidden': 'true' });
     s.innerHTML = TRUST_ICONS[key];
     return s;
 }
@@ -311,16 +312,17 @@ function starsNode(p) {
 }
 function trustStrip() {
     const items = [
-        { icon: 'truck', title: 'شحن سريع', line: ['توصيل خلال 2 إلى 4 أيام لكل مدن السعودية'] },
-        { icon: 'card', title: 'دفع آمن', line: ['مدى و', h('bdi', null, 'Apple Pay'), ' والبطاقات عبر بوابة مرخصة'] },
-        { icon: 'gift', title: 'إرجاع مجاني', line: ['خلال 14 يوماً للمنتجات غير المفتوحة'] },
-        { icon: 'shield', title: 'جودة موثقة', line: ['شهادة منشأ ودرجة مع كل عود فاخر'] },
+        { icon: 'truck', title: 'شحن سريع', line: 'خلال 2 إلى 4 أيام لكل المدن' },
+        { icon: 'card', title: 'دفع آمن', line: 'مدى و Apple Pay والبطاقات' },
+        { icon: 'gift', title: 'إرجاع مجاني', line: 'خلال 14 يوماً بلا أسئلة' },
+        { icon: 'shield', title: 'جودة موثقة', line: 'شهادة منشأ مع كل دفعة' },
     ];
-    return h('div', { class: 'oud-trust' }, items.map((i, idx) =>
+    return h('div', { class: 'oud-trust' }, items.map((i) =>
         h('div', { class: 'oud-trust-item' },
-            h('span', { class: 'oud-trust-icon', 'aria-hidden': 'true', style: 'animation-delay:' + (idx * 0.45) + 's' }, svgIcon(i.icon)),
-            h('p', { class: 'oud-trust-title' }, i.title),
-            h('p', { class: 'oud-trust-line' }, i.line))));
+            svgIcon(i.icon),
+            h('span', { class: 'oud-trust-text' },
+                h('span', { class: 'oud-trust-title' }, i.title),
+                h('span', { class: 'oud-trust-line' }, i.line)))));
 }
 
 function rail(label, items) {
@@ -337,33 +339,33 @@ function homePage() {
     const featured = products.filter(p => !p.hidden).slice().sort((a, b) => b.sold - a.sold).slice(0, 8);
     const fresh = products.filter(p => !p.hidden && p.badge && p.badge !== 'الأكثر مبيعاً');
     const AUD_TILES = [
-        { key: 'men', label: 'له', blurb: 'دهون عود وخلطات بقوام رجالي فاخر', photo: 'p-hindi' },
-        { key: 'women', label: 'لها', blurb: 'مسك وخلطات ناعمة بروح أنثوية', photo: 'p-musk' },
-        { key: 'unisex', label: 'للجميع', blurb: 'بخور ومباخر وأطقم تناسب الكل', photo: 'p-mukhallat' },
+        { key: 'daily', label: 'للمجلس اليومي', blurb: 'بخور ومعمول يرافق مساءك كل يوم', photo: 'p-bakhoor' },
+        { key: 'occasion', label: 'للمناسبات الكبيرة', blurb: 'أخشاب بدرجات نادرة تليق بالأفراح والوفود', photo: 'p-moroki' },
+        { key: 'gift', label: 'للإهداء', blurb: 'أطقم ومباخر تُغلَّف كما تستحق الهدية', photo: 'p-giftset' },
     ];
     const gift = products.find(p => p.id === 'giftset');
     return h('div', null,
         h('section', { class: 'oud-hero' },
-            h('img', { src: HERO, alt: 'دهن عود وأخشاب بخور ومبخرة نحاسية يتصاعد منها الدخان', class: 'oud-hero-img' }),
+            h('img', { src: HERO, alt: 'مبخرة نحاسية يتصاعد منها دخان البخور وأخشاب عود ومعمول على حجر داكن', class: 'oud-hero-img' }),
             h('div', { class: 'oud-hero-overlay' },
-                h('p', { class: 'oud-hero-kicker' }, 'أندر أنواع العود وأفخمها'),
-                h('h1', { class: 'oud-hero-title' }, 'عودٌ يليق بمجلسك'),
-                h('p', { class: 'oud-hero-sub' }, 'دهن عود معتّق، بخور ملكي، ومباخر تراثية، وتوصيل لكل مدن السعودية.'),
+                h('p', { class: 'oud-hero-kicker' }, 'دار أبو مالك للبخور'),
+                h('h1', { class: 'oud-hero-title' }, 'دخانٌ يُحسنُ الترحيب'),
+                h('p', { class: 'oud-hero-sub' }, 'بخور معتّق ومعمول يُعجن على مهل، وأخشاب عود اختارها الزمن، يصل عبقها إلى مجلسك أينما كنت في السعودية.'),
                 h('div', { class: 'oud-hero-cta' },
                     link('/shop', 'oud-btn oud-btn-gold', null, 'تسوّق الآن', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←')),
-                    link('/shop', 'oud-btn oud-btn-ghost', () => { shopCat = 'gifts'; }, 'أطقم الهدايا')))),
+                    link('/shop', 'oud-btn oud-btn-ghost', () => { shopCat = 'sets'; }, 'أطقم الضيافة')))),
         trustStrip(),
         h('section', { class: 'oud-section oud-aud-sec' },
-            h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'لمن تتسوق اليوم؟')),
+            h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'على أي نار تُبخّر اليوم؟')),
             h('div', { class: 'oud-aud' }, AUD_TILES.map(t =>
-                link('/shop', 'oud-aud-tile', () => { shopAud = t.key === 'unisex' ? 'all' : t.key; shopCat = 'all'; },
+                link('/shop', 'oud-aud-tile', () => { shopAud = t.key; shopCat = 'all'; },
                     h('img', { src: PHOTOS[t.photo], alt: t.label, class: 'oud-aud-img', loading: 'lazy' }),
                     h('span', { class: 'oud-aud-body' },
                         h('span', { class: 'oud-aud-name' }, t.label),
                         h('span', { class: 'oud-aud-line' }, t.blurb),
                         h('span', { class: 'oud-aud-cta' }, 'تسوّق الآن', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←'))))))),
         h('section', { class: 'oud-section' },
-            h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'تسوّق حسب القسم')),
+            h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'تجوّل في أرجاء الدار')),
             h('div', { class: 'oud-cats' }, CATEGORIES.map(c =>
                 link('/shop', 'oud-cat', () => { shopCat = c.key; },
                     h('img', { src: PHOTOS[c.photo], alt: c.name, class: 'oud-cat-img', loading: 'lazy' }),
@@ -371,19 +373,19 @@ function homePage() {
                     h('span', { class: 'oud-cat-blurb' }, c.blurb))))),
         h('section', { class: 'oud-section' },
             h('div', { class: 'oud-section-head' },
-                h('h2', { class: 'oud-section-title' }, 'الأكثر مبيعاً'),
+                h('h2', { class: 'oud-section-title' }, 'ما يعودون إليه'),
                 link('/shop', 'oud-link-more', null, 'عرض الكل')),
-            rail('الأكثر مبيعاً', featured.map(productCard))),
+            rail('ما يعودون إليه', featured.map(productCard))),
         fresh.length > 0 ? h('section', { class: 'oud-section' },
             h('div', { class: 'oud-section-head' },
-                h('h2', { class: 'oud-section-title' }, 'وصل حديثاً ومميز'),
+                h('h2', { class: 'oud-section-title' }, 'جدّ في خزانتنا'),
                 link('/shop', 'oud-link-more', null, 'عرض الكل')),
-            rail('وصل حديثاً ومميز', fresh.map(productCard))) : null,
+            rail('جدّ في خزانتنا', fresh.map(productCard))) : null,
         gift && !gift.hidden ? h('section', { class: 'oud-section' },
             h('div', { class: 'oud-giftbanner' },
                 h('img', { src: PHOTOS[gift.photo], alt: gift.name, class: 'oud-giftbanner-img', loading: 'lazy' }),
                 h('div', { class: 'oud-giftbanner-body' },
-                    h('p', { class: 'oud-hero-kicker' }, 'موسم الهدايا'),
+                    h('p', { class: 'oud-hero-kicker' }, 'حين تكون الهدية دخاناً'),
                     h('h2', { class: 'oud-section-title' }, gift.name),
                     h('p', { class: 'oud-giftbanner-line' }, gift.desc),
                     h('p', null, priceNode(gift.price, gift.oldPrice, true)),
@@ -391,10 +393,10 @@ function homePage() {
         h('section', { class: 'oud-section oud-whyus' },
             h('h2', { class: 'oud-section-title' }, 'لماذا أبو مالك؟'),
             h('div', { class: 'oud-whygrid' },
-                h('div', null, h('p', { class: 'oud-why-num' }, '١.'), h('p', { class: 'oud-why-t' }, 'مصادر موثقة'), h('p', { class: 'oud-why-l' }, 'كل دفعة عود تأتي بشهادة منشأ ودرجة، من الغابة إلى بابك.')),
-                h('div', null, h('p', { class: 'oud-why-num' }, '٢.'), h('p', { class: 'oud-why-t' }, 'تقادم حقيقي'), h('p', { class: 'oud-why-l' }, 'دهون معتّقة في مستودعاتنا لسنوات، لا خلطات مستعجلة.')),
-                h('div', null, h('p', { class: 'oud-why-num' }, '٣.'), h('p', { class: 'oud-why-t' }, 'تجربة قبل الشراء'), h('p', { class: 'oud-why-l' }, 'طقم اكتشاف بست عينات تُخصم قيمته من طلبك الأول.')),
-                h('div', null, h('p', { class: 'oud-why-num' }, '٤.'), h('p', { class: 'oud-why-t' }, 'تغليف هدايا مجاني'), h('p', { class: 'oud-why-l' }, 'علبة مخملية وبطاقة إهداء بخط اليد مع كل طقم.')))));
+                h('div', null, h('p', { class: 'oud-why-num' }, '١.'), h('p', { class: 'oud-why-t' }, 'مصادر موثقة'), h('p', { class: 'oud-why-l' }, 'كل دفعة بخور تأتي بشهادة منشأ ودرجة، من الغابة إلى مبخرتك.')),
+                h('div', null, h('p', { class: 'oud-why-num' }, '٢.'), h('p', { class: 'oud-why-t' }, 'نقعٌ على مهل'), h('p', { class: 'oud-why-l' }, 'خلطاتنا تنقع في زيوتها أسابيع لا ساعات، حتى يشبع الدخان.')),
+                h('div', null, h('p', { class: 'oud-why-num' }, '٣.'), h('p', { class: 'oud-why-t' }, 'جرّب قبل أن تقتني'), h('p', { class: 'oud-why-l' }, 'طقم اكتشاف بست عينات تُخصم قيمته من طلبك الأول.')),
+                h('div', null, h('p', { class: 'oud-why-num' }, '٤.'), h('p', { class: 'oud-why-t' }, 'تغليف يليق بالهدية'), h('p', { class: 'oud-why-l' }, 'علبة مخملية وبطاقة بخط اليد مع كل طقم.')))));
 }
 
 const SORTS = [
@@ -405,10 +407,10 @@ const SORTS = [
 ];
 function shopPage() {
     const catOptions = [{ value: 'all', label: 'الكل' }, ...CATEGORIES.map(c => ({ value: c.key, label: c.name }))];
-    const AUDS = [{ value: 'all', label: 'الكل' }, { value: 'men', label: 'له' }, { value: 'women', label: 'لها' }, { value: 'unisex', label: 'للجميع' }];
+    const AUDS = [{ value: 'all', label: 'لكل المجالس' }, { value: 'daily', label: 'للمجلس اليومي' }, { value: 'occasion', label: 'للمناسبات' }, { value: 'gift', label: 'للإهداء' }];
     let list = products.filter(p => !p.hidden);
     if (shopCat !== 'all') list = list.filter(p => p.category === shopCat);
-    if (shopAud !== 'all') list = list.filter(p => (p.audience || 'unisex') === shopAud);
+    if (shopAud !== 'all') list = list.filter(p => (p.audience || 'all') === shopAud || p.audience === 'all');
     const q = ui.shopQuery.trim();
     if (q) list = list.filter(p => p.name.includes(q) || p.desc.includes(q) || p.notes.includes(q));
     list = list.slice().sort((a, b) => {
@@ -422,7 +424,7 @@ function shopPage() {
         h('p', { class: 'oud-page-sub' }, list.length + ' منتجاً، كلها بيانات تجريبية للعرض.'),
         h('div', { class: 'oud-filters' },
             choiceRow('القسم', catOptions, shopCat, v => { shopCat = v; render(); }),
-            choiceRow('لمن؟', AUDS, shopAud, v => { shopAud = v; render(); }),
+            choiceRow('يناسب', AUDS, shopAud, v => { shopAud = v; render(); }),
             choiceRow('الترتيب', SORTS, ui.shopSort, v => { ui.shopSort = v; render(); }),
             textField('بحث', ui.shopQuery, v => { ui.shopQuery = v; })),
         list.length === 0
@@ -453,9 +455,9 @@ function productPage() {
                     h('p', { class: 'oud-pdp-price' }, priceNode(product.price, product.oldPrice, true)),
                     h('p', { class: 'oud-pdp-desc' }, product.desc),
                     h('div', { class: 'oud-pdp-notes' },
-                        h('p', { class: 'oud-pdp-notes-title' }, 'الوصف العطري'),
+                        h('p', { class: 'oud-pdp-notes-title' }, 'في الدخان'),
                         h('p', null, product.notes),
-                        h('p', { class: 'oud-pdp-meta' }, 'العائلة: ' + (CATEGORIES.find(c => c.key === product.category) || {}).name + ' · يناسب: ' + ({ men: 'الرجال', women: 'النساء', unisex: 'الجميع' })[product.audience || 'unisex'])),
+                        h('p', { class: 'oud-pdp-meta' }, 'العائلة: ' + (CATEGORIES.find(c => c.key === product.category) || {}).name + ' · يناسب: ' + ({ daily: 'المجلس اليومي', occasion: 'المناسبات', gift: 'الإهداء', all: 'الجميع' })[product.audience || 'all'])),
                     h('div', { class: 'oud-pdp-buy' },
                         h('div', { class: 'oud-qty', dir: 'ltr' },
                             h('button', { type: 'button', class: 'oud-qty-btn', 'aria-label': 'زيادة الكمية', onclick: () => { ui.pdpQty = Math.min(qty + 1, 20); render(); } }, '+'),
@@ -634,7 +636,7 @@ function adminOrders() {
         h('p', { class: 'oud-hint' }, 'غيّر حالة أي طلب من الأزرار داخل صفه. الطلبات هنا تجريبية، وأي طلب تؤكده من واجهة المتجر ينضاف إلى رأس القائمة.'),
         ordersTable());
 }
-const EMPTY_FORM = { name: '', category: 'oils', price: '', unit: '', desc: '', notes: '', badge: '', stock: '10', photo: 'p-bakhoor' };
+const EMPTY_FORM = { name: '', category: 'bakhoor', price: '', unit: '', desc: '', notes: '', badge: '', stock: '10', photo: 'p-bakhoor' };
 function adminProducts() {
     const f = ui.addForm;
     const update = (id, patch) => setProducts(products.map(p => p.id === id ? { ...p, ...patch } : p));
@@ -809,7 +811,7 @@ function paymentsPage() {
 
         group('التفعيل', 'ماذا تحتاج لتفعيل الدفع',
             numList([
-                'سجل تجاري ساري المفعول، وهو متوفر لديك. وتجارة العود والعطور تقع ضمن الأنشطة التجارية العامة؛ تأكد أن نشاط البيع الإلكتروني أو العطور مضاف في بيانات السجل عند وزارة التجارة.',
+                'سجل تجاري ساري المفعول، وهو متوفر لديك. وتجارة العود والبخور تقع ضمن الأنشطة التجارية العامة؛ تأكد أن نشاط البيع الإلكتروني مضاف في بيانات السجل عند وزارة التجارة.',
                 'حساب بنكي تجاري سعودي بنفس اسم السجل تماماً، مع شهادة آيبان. اختلاف الاسم بين الآيبان والسجل هو أكثر سبب يؤخر التفعيل.',
                 'هوية المالك أو المفوض بالتوقيع.',
                 'موقع متجر يعرض المنتجات والأسعار وسياسات الاسترجاع والخصوصية والشحن بشكل ظاهر، وهذا ما تمهّد له هذه النسخة.',
