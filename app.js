@@ -14,8 +14,6 @@ const PHOTO_OPTIONS = [
     { value: 'p-moroki', label: 'عود مروكي' },
     { value: 'p-kalimantan', label: 'عود كلمنتان' },
     { value: 'p-mabkhara', label: 'مبخرة' },
-    { value: 'p-amber', label: 'عطر عود وعنبر' },
-    { value: 'p-rose', label: 'عطر ورد وعود' },
     { value: 'p-giftset', label: 'طقم هدايا' },
     { value: 'p-discovery', label: 'طقم اكتشاف' },
     { value: 'p-musk', label: 'مسك أبيض' },
@@ -24,46 +22,39 @@ const PHOTO_OPTIONS = [
 const CATEGORIES = [
     { key: 'oils', name: 'دهن العود', photo: 'p-cambodi', blurb: 'دهن عود نقي معتّق: كمبودي، هندي، وخلطات الدار.' },
     { key: 'bakhoor', name: 'البخور وأخشاب العود', photo: 'p-bakhoor', blurb: 'بخور معتّق وقطع عود مروكي وكلمنتان للتبخير اليومي والمناسبات.' },
-    { key: 'sprays', name: 'العطور', photo: 'p-amber', blurb: 'عطور رذاذ تجمع العود بالعنبر والورد الطائفي.' },
     { key: 'burners', name: 'المباخر', photo: 'p-mabkhara', blurb: 'مباخر نحاسية ومطلية بالذهب بتصاميم تراثية.' },
     { key: 'gifts', name: 'الهدايا والأطقم', photo: 'p-giftset', blurb: 'أطقم هدايا فاخرة وأطقم اكتشاف للتجربة قبل الشراء.' },
 ];
 
 const DEFAULT_PRODUCTS = [
-    { id: 'cambodi', audience: 'men', name: 'دهن عود كمبودي معتّق', category: 'oils', price: 1450, oldPrice: 1650, unit: 'تولة 12 مل', photo: 'p-cambodi', badge: 'الأكثر مبيعاً', stock: 14, sold: 186,
+    { id: 'cambodi', audience: 'men', name: 'دهن عود كمبودي معتّق', category: 'oils', price: 1450, oldPrice: 1650, unit: 'تولة 12 مل', photo: 'p-cambodi', badge: 'الأكثر مبيعاً', stock: 14, sold: 186, rating: 4.9, reviews: 231,
       desc: 'دهن عود كمبودي نقي معتّق لأكثر من عشر سنوات، مقطر من أخشاب مختارة من غابات كمبوديا. قطرة واحدة تكفي ليوم كامل.',
       notes: 'افتتاحية دخانية عميقة، قلب خشبي رطب، قاعدة عنبرية دافئة تدوم أكثر من 12 ساعة.' },
-    { id: 'hindi', audience: 'men', name: 'دهن عود هندي براشين', category: 'oils', price: 980, unit: 'تولة 12 مل', photo: 'p-hindi', stock: 9, sold: 122,
+    { id: 'hindi', audience: 'men', name: 'دهن عود هندي براشين', category: 'oils', price: 980, unit: 'تولة 12 مل', photo: 'p-hindi', stock: 9, sold: 122, rating: 4.8, reviews: 196,
       desc: 'دهن عود هندي كلاسيكي من آسام، بتقطير تقليدي بطيء يحافظ على قوة النفاذ والثبات العالي.',
       notes: 'نفاذ قوي بطابع حيواني فاخر، يتحول مع الوقت إلى حلاوة خشبية عميقة.' },
-    { id: 'mukhallat', audience: 'unisex', name: 'خلطة دار العود الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310,
+    { id: 'mukhallat', audience: 'women', name: 'خلطة دار العود الملكية', category: 'oils', price: 320, unit: '12 مل', photo: 'p-mukhallat', stock: 40, sold: 310, rating: 4.7, reviews: 412,
       desc: 'خلطة الدار الخاصة: دهن عود مخلوط بالعنبر والمسك ولمسة زعفران. الخيار اليومي الأنسب لعشاق العود.',
       notes: 'توازن بين الدخان والحلاوة، ثبات 8 ساعات، مناسب للاستخدام اليومي.' },
-    { id: 'bakhoor', audience: 'unisex', name: 'بخور ملكي معتّق', category: 'bakhoor', price: 240, unit: '50 جم', photo: 'p-bakhoor', badge: 'جديد', stock: 60, sold: 95,
+    { id: 'bakhoor', audience: 'unisex', name: 'بخور ملكي معتّق', category: 'bakhoor', price: 240, unit: '50 جم', photo: 'p-bakhoor', badge: 'جديد', stock: 60, sold: 95, rating: 4.9, reviews: 358,
       desc: 'رقائق بخور منقوعة في زيوت عطرية مركزة لأربعة أسابيع. دخان كثيف ورائحة تملأ المجلس وتلتصق بالثياب.',
       notes: 'عود، عنبر، ورد، ولمسة مسك. مثالي للمجالس والمناسبات.' },
-    { id: 'moroki', audience: 'men', name: 'عود مروكي سوبر', category: 'bakhoor', price: 540, oldPrice: 620, unit: '100 جم', photo: 'p-moroki', badge: 'درجة أولى', stock: 22, sold: 74,
+    { id: 'moroki', audience: 'men', name: 'عود مروكي سوبر', category: 'bakhoor', price: 540, oldPrice: 620, unit: '100 جم', photo: 'p-moroki', badge: 'درجة أولى', stock: 22, sold: 74, rating: 4.8, reviews: 175,
       desc: 'قطع عود مروكي من مرتفعات آسيا، درجة سوبر، دهنية الملمس وسريعة الاشتعال برائحة حلوة ثابتة.',
       notes: 'حلاوة خشبية واضحة مع نفحات دخانية ناعمة، مناسب للتبخير اليومي.' },
-    { id: 'kalimantan', audience: 'unisex', name: 'عود كلمنتان فاخر', category: 'bakhoor', price: 410, unit: '100 جم', photo: 'p-kalimantan', stock: 18, sold: 58,
+    { id: 'kalimantan', audience: 'unisex', name: 'عود كلمنتان فاخر', category: 'bakhoor', price: 410, unit: '100 جم', photo: 'p-kalimantan', stock: 18, sold: 58, rating: 4.7, reviews: 143,
       desc: 'أخشاب عود كلمنتان مختارة يدوياً، متوسطة الحجم، تعطي دخاناً أبيض كثيفاً ورائحة ترابية راقية.',
       notes: 'طابع ترابي خشبي هادئ، خيار محبي الرائحة الكلاسيكية غير الحادة.' },
-    { id: 'mabkhara', audience: 'unisex', name: 'مبخرة نحاسية مطلية بالذهب', category: 'burners', price: 185, unit: 'قطعة', photo: 'p-mabkhara', stock: 35, sold: 143,
+    { id: 'mabkhara', audience: 'unisex', name: 'مبخرة نحاسية مطلية بالذهب', category: 'burners', price: 185, unit: 'قطعة', photo: 'p-mabkhara', stock: 35, sold: 143, rating: 4.9, reviews: 98,
       desc: 'مبخرة نحاسية بنقوش هندسية مطلية بالذهب، قاعدة عازلة للحرارة ومقبض مريح. تصلح للاستخدام اليومي وللضيافة.',
       notes: 'ارتفاع 22 سم، تتحمل الفحم الطبيعي والكهربائي.' },
-    { id: 'amber', audience: 'unisex', name: 'عطر عود وعنبر', category: 'sprays', price: 390, unit: '100 مل رذاذ', photo: 'p-amber', stock: 48, sold: 264,
-      desc: 'عطر رذاذ يجمع العود الكمبودي بالعنبر الرمادي. فخامة هادئة تناسب العمل والمساء.',
-      notes: 'افتتاحية عنبرية، قلب عودي واضح، قاعدة مسكية دافئة. ثبات 10 ساعات.' },
-    { id: 'rose', audience: 'women', name: 'عطر ورد الطائف والعود', category: 'sprays', price: 460, unit: '75 مل رذاذ', photo: 'p-rose', badge: 'إصدار محدود', stock: 12, sold: 88,
-      desc: 'ورد طائفي قطف يدوياً يذوب في دهن عود هندي. تركيبة سعودية بامتياز، بإصدار محدود مرقّم.',
-      notes: 'ورد غني في الافتتاحية، عود مخملي في القلب، وخشب الصندل في القاعدة.' },
-    { id: 'giftset', audience: 'unisex', name: 'طقم الهدايا الملكي', category: 'gifts', price: 890, oldPrice: 1040, unit: 'طقم 3 قطع', photo: 'p-giftset', badge: 'هدية مثالية', stock: 16, sold: 52,
+    { id: 'giftset', audience: 'unisex', name: 'طقم الهدايا الملكي', category: 'gifts', price: 890, oldPrice: 1040, unit: 'طقم 3 قطع', photo: 'p-giftset', badge: 'هدية مثالية', stock: 16, sold: 52, rating: 5.0, reviews: 87,
       desc: 'علبة مخملية تضم دهن عود 6 مل، بخوراً ملكياً 25 جم، ومبخرة نحاسية صغيرة. تغليف هدايا وبطاقة إهداء مجاناً.',
       notes: 'الطقم الأكثر اختياراً لمناسبات العيد والترقيات والزيارات الرسمية.' },
-    { id: 'discovery', audience: 'unisex', name: 'طقم اكتشاف الروائح', category: 'gifts', price: 120, unit: '6 × 2 مل', photo: 'p-discovery', stock: 80, sold: 402,
-      desc: 'ست عينات من أفضل خلطات الدار والعطور الزيتية في علبة أنيقة. جرّب قبل أن تقتني الحجم الكامل.',
+    { id: 'discovery', audience: 'unisex', name: 'طقم اكتشاف الروائح', category: 'gifts', price: 120, unit: '6 × 2 مل', photo: 'p-discovery', stock: 80, sold: 402, rating: 4.8, reviews: 521,
+      desc: 'ست عينات من أفضل دهون العود وخلطات الدار الزيتية في علبة أنيقة. جرّب قبل أن تقتني الحجم الكامل.',
       notes: 'تُخصم قيمته من أول طلب كامل فوق 300 ر.س.' },
-    { id: 'musk', audience: 'women', name: 'مسك أبيض فاخر', category: 'oils', price: 95, unit: '12 مل', photo: 'p-musk', stock: 100, sold: 511,
+    { id: 'musk', audience: 'women', name: 'مسك أبيض فاخر', category: 'oils', price: 95, unit: '12 مل', photo: 'p-musk', stock: 100, sold: 511, rating: 4.9, reviews: 634,
       desc: 'مسك أبيض نقي برائحة نظيفة ناعمة، يستخدم وحده أو كقاعدة تثبيت تحت أي عطر زيتي.',
       notes: 'رائحة قطنية نظيفة تدوم طوال اليوم، مناسب بعد الاستحمام.' },
 ];
@@ -73,7 +64,7 @@ const ORDER_STATUSES = ['جديد', 'قيد التجهيز', 'تم الشحن', 
 const SEED_ORDERS = [
     { id: 'DO-1041', customer: 'عبدالله المطيري', city: 'الرياض', items: 'دهن عود كمبودي معتّق × 1', total: 1450, method: 'مدى', status: 'جديد', date: '9 ديسمبر' },
     { id: 'DO-1040', customer: 'نورة القحطاني', city: 'جدة', items: 'طقم الهدايا الملكي × 1، بخور ملكي معتّق × 2', total: 1345, method: 'Apple Pay', status: 'قيد التجهيز', date: '8 ديسمبر' },
-    { id: 'DO-1039', customer: 'محمد العتيبي', city: 'الدمام', items: 'عطر عود وعنبر × 1، مسك أبيض فاخر × 1', total: 485, method: 'تمارا', status: 'تم الشحن', date: '7 ديسمبر' },
+    { id: 'DO-1039', customer: 'محمد العتيبي', city: 'الدمام', items: 'دهن عود هندي براشين × 1، مسك أبيض فاخر × 1', total: 1075, method: 'تمارا', status: 'تم الشحن', date: '7 ديسمبر' },
     { id: 'DO-1038', customer: 'سارة الشمري', city: 'الخبر', items: 'طقم اكتشاف الروائح × 1', total: 145, method: 'الدفع عند الاستلام', status: 'مكتمل', date: '6 ديسمبر' },
     { id: 'DO-1037', customer: 'خالد الدوسري', city: 'مكة المكرمة', items: 'عود مروكي سوبر × 2', total: 1105, method: 'فيزا', status: 'مكتمل', date: '5 ديسمبر' },
 ];
@@ -219,16 +210,11 @@ function todayAr() {
 
 /* ===== promo ticker ===== */
 const TICKS = [
-    'طقم اكتشاف الروائح: تُخصم قيمته من طلبك الأول',
+    'شحن مجاني للطلبات فوق 300 ر.س داخل السعودية',
+    'طقم اكتشاف دهون العود: تُخصم قيمته من طلبك الأول',
     'تغليف هدايا وبطاقة إهداء مجانية مع كل طقم',
     'إرجاع مجاني خلال 14 يوماً للمنتجات غير المفتوحة',
 ];
-let tickIdx = 0;
-setInterval(() => {
-    tickIdx = (tickIdx + 1) % TICKS.length;
-    const el = document.querySelector('.oud-ticker-msg');
-    if (el) { el.textContent = TICKS[tickIdx]; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
-}, 4500);
 
 /* ===== chrome: banner, nav, footer, cards ===== */
 function demoBanner() {
@@ -243,7 +229,9 @@ function navLink(path, label, end) {
 function storeNav() {
     return h('div', null,
         h('div', { class: 'oud-announce' }, settings.announcement),
-        h('div', { class: 'oud-ticker', 'aria-live': 'polite' }, h('span', { class: 'oud-ticker-msg' }, TICKS[tickIdx])),
+        h('div', { class: 'oud-ticker', 'aria-label': 'عروض المتجر' },
+            h('div', { class: 'oud-ticker-track' },
+                TICKS.concat(TICKS).map(t => h('span', { class: 'oud-ticker-item' }, t)))),
         h('header', { class: 'oud-topbar' },
             link('/', 'oud-brand', null,
                 h('span', { class: 'oud-brand-mark', 'aria-hidden': 'true' }, '✦'),
@@ -287,10 +275,11 @@ function productCard(p) {
             h('span', { class: 'oud-card-imgwrap' },
                 h('img', { src: PHOTOS[p.photo], alt: p.name, class: 'oud-card-img', loading: 'lazy' }),
                 p.badge ? h('span', { class: 'oud-badge' }, p.badge) : null,
+                p.oldPrice && p.oldPrice > p.price ? h('span', { class: 'oud-badge oud-badge-sale' }, 'خصم ' + Math.round((1 - p.price / p.oldPrice) * 100) + '%') : null,
                 soldOut ? h('span', { class: 'oud-badge oud-badge-out' }, 'نفدت الكمية') : null)),
         h('div', { class: 'oud-card-body' },
             link('/product', 'oud-card-name file-hover-underline', open, p.name),
-            h('p', { class: 'oud-card-unit' }, p.unit),
+            starsNode(p),
             priceNode(p.price, p.oldPrice),
             h('button', {
                 type: 'button', class: 'oud-btn oud-btn-primary oud-btn-block', disabled: soldOut ? '' : null,
@@ -313,6 +302,12 @@ function svgIcon(key) {
     const s = h('span', { class: 'oud-icon oud-icon--' + key, 'aria-hidden': 'true' });
     s.innerHTML = TRUST_ICONS[key];
     return s;
+}
+function starsNode(p) {
+    return h('p', { class: 'oud-stars', 'aria-label': 'تقييم ' + p.rating + ' من 5' },
+        h('span', { class: 'oud-stars-ico', 'aria-hidden': 'true' }, '★★★★★'),
+        h('bdi', null, String(p.rating)),
+        h('span', { class: 'oud-stars-n' }, '(', h('bdi', null, String(p.reviews)), ' تقييم)'));
 }
 function trustStrip() {
     const items = [
@@ -342,9 +337,9 @@ function homePage() {
     const featured = products.filter(p => !p.hidden).slice().sort((a, b) => b.sold - a.sold).slice(0, 8);
     const fresh = products.filter(p => !p.hidden && p.badge && p.badge !== 'الأكثر مبيعاً');
     const AUD_TILES = [
-        { key: 'men', label: 'له', blurb: 'عود ودهن بطابع رجالي عميق', photo: 'p-hindi' },
-        { key: 'women', label: 'لها', blurb: 'عطور ناعمة وأطقم مميزة', photo: 'p-rose' },
-        { key: 'unisex', label: 'للجميع', blurb: 'بخور ومباخر وعطور مشتركة', photo: 'p-giftset' },
+        { key: 'men', label: 'له', blurb: 'دهون عود وخلطات بقوام رجالي فاخر', photo: 'p-hindi' },
+        { key: 'women', label: 'لها', blurb: 'مسك وخلطات ناعمة بروح أنثوية', photo: 'p-musk' },
+        { key: 'unisex', label: 'للجميع', blurb: 'بخور ومباخر وأطقم تناسب الكل', photo: 'p-mukhallat' },
     ];
     const gift = products.find(p => p.id === 'giftset');
     return h('div', null,
@@ -353,7 +348,7 @@ function homePage() {
             h('div', { class: 'oud-hero-overlay' },
                 h('p', { class: 'oud-hero-kicker' }, 'أندر أنواع العود وأفخمها'),
                 h('h1', { class: 'oud-hero-title' }, 'عودٌ يليق بمجلسك'),
-                h('p', { class: 'oud-hero-sub' }, 'دهن عود معتّق، بخور ملكي، وعطور تجمع التراث بالفخامة، وتوصيل لكل مدن السعودية.'),
+                h('p', { class: 'oud-hero-sub' }, 'دهن عود معتّق، بخور ملكي، ومباخر تراثية، وتوصيل لكل مدن السعودية.'),
                 h('div', { class: 'oud-hero-cta' },
                     link('/shop', 'oud-btn oud-btn-gold', null, 'تسوّق الآن', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←')),
                     link('/shop', 'oud-btn oud-btn-ghost', () => { shopCat = 'gifts'; }, 'أطقم الهدايا')))),
@@ -361,10 +356,12 @@ function homePage() {
         h('section', { class: 'oud-section oud-aud-sec' },
             h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'لمن تتسوق اليوم؟')),
             h('div', { class: 'oud-aud' }, AUD_TILES.map(t =>
-                link('/shop', 'oud-aud-tile', () => { shopAud = t.key; shopCat = 'all'; },
+                link('/shop', 'oud-aud-tile', () => { shopAud = t.key === 'unisex' ? 'all' : t.key; shopCat = 'all'; },
                     h('img', { src: PHOTOS[t.photo], alt: t.label, class: 'oud-aud-img', loading: 'lazy' }),
-                    h('span', { class: 'oud-aud-label' }, t.label),
-                    h('span', { class: 'oud-aud-blurb' }, t.blurb))))),
+                    h('span', { class: 'oud-aud-body' },
+                        h('span', { class: 'oud-aud-name' }, t.label),
+                        h('span', { class: 'oud-aud-line' }, t.blurb),
+                        h('span', { class: 'oud-aud-cta' }, 'تسوّق الآن', h('span', { class: 'oud-arrow', 'aria-hidden': 'true' }, '←'))))))),
         h('section', { class: 'oud-section' },
             h('div', { class: 'oud-section-head' }, h('h2', { class: 'oud-section-title' }, 'تسوّق حسب القسم')),
             h('div', { class: 'oud-cats' }, CATEGORIES.map(c =>
@@ -452,6 +449,7 @@ function productPage() {
                 h('div', { class: 'oud-pdp-body' },
                     h('h1', { class: 'oud-pdp-name' }, product.name),
                     h('p', { class: 'oud-card-unit' }, product.unit + ' · ' + product.sold + '+ عملية شراء'),
+                    starsNode(product),
                     h('p', { class: 'oud-pdp-price' }, priceNode(product.price, product.oldPrice, true)),
                     h('p', { class: 'oud-pdp-desc' }, product.desc),
                     h('div', { class: 'oud-pdp-notes' },
